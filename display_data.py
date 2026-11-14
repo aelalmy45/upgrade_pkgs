@@ -1,3 +1,4 @@
+from rich import box
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -9,6 +10,7 @@ def display_table(name_pkgs: list[str]) -> None:
 
     taple = Table(
         title="[bold #909fff]󰚰 Updates Summary[/]",
+        box=box.ROUNDED,
         show_lines=True,
         expand=True,
         style="#909fff",
