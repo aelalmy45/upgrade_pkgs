@@ -31,7 +31,7 @@ def refresh_package_lists() -> str | None:
         return proc_upgrade.stdout
     else:
         console.print(
-            f"[red]The update process did not complete:[/] {proc_update.stderr}"
+            "[red]The update process is incomplete (make sure you are connected to the network).[/]"
         )
         return None
 
