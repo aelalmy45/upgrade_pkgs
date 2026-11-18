@@ -36,7 +36,9 @@ def refresh_package_lists() -> str | None:
         return None
 
 
-def parse_upgrade_output(output: str | None) -> tuple | None:
+def parse_upgrade_output(
+    output: str | None,
+) -> tuple[list[str], str, str, str, str, str] | None:
     if not output:
         return None
 
@@ -56,6 +58,13 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
         output,
     )
 
+    disk_space = re.search(
+        r"After this operation,\s*(\d+(?:\.\d+)?)\s*"
+        r"([A-Za-z]+)\s+(?:of additional )?"
+        r"disk space will be (freed|used)\.",
+        output,
+    )
+
     if not end:
         console.print("[yellow]No upgrade summary found.[/]")
         return None
@@ -72,6 +81,10 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
         console.print("[yellow]Download size not found.[/]")
         return None
 
+    if not disk_space:
+        console.print("[yellow]Disk Space required not found.[/]")
+        return None
+
     packages_section = output[start.end() : end.start()]
 
     packages = packages_section.split()
@@ -80,6 +93,9 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
         packages,
         size.group(1),
         size.group(2),
+        disk_space.group(1),
+        disk_space.group(2),
+        disk_space.group(3),
     )
 
 
@@ -98,12 +114,13 @@ def check_for_upgrades() -> bool | None:
     if result is None:
         return None
 
-    packages, size, capacity = result
+    packages, size, size_capacity, disk, disk_capacity, disk_status = result
+
+    view_upgrade_data: str = f"""[#afffaf]󱧘 Packages to Upgrade:[/] [bold #00FF00]{len(packages)}[/]
+[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
+[#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{disk} {disk_capacity.upper()} {disk_status}[/]"""
 
     display_table(packages)
-    display_panel(
-        " Download size",
-        f"[#afffaf]Package upgrade size:[/] [bold #00FF00]{size} {capacity}[/]",
-    )
+    display_panel("  Upgrade Overview", view_upgrade_data)
 
     return True
