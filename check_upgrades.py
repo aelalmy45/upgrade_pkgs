@@ -15,7 +15,7 @@ def refresh_package_lists() -> str | None:
     )
 
     if proc_update is None:
-        console.print("[red]Update process failed.[/]")
+        console.print("[red] Update process failed.[/]")
         return None
 
     elif proc_update.returncode == 0:
@@ -25,13 +25,13 @@ def refresh_package_lists() -> str | None:
             timeout=100,
         )
         if proc_upgrade is None:
-            console.print("[red]Upgrade process failed.[/]")
+            console.print("[red] Upgrade process failed.[/]")
             return None
 
         return proc_upgrade.stdout
     else:
         console.print(
-            "[red]The update process is incomplete (make sure you are connected to the network).[/]"
+            "[red] The update process is incomplete (make sure you are connected to the network).[/]"
         )
         return None
 
@@ -66,23 +66,23 @@ def parse_upgrade_output(
     )
 
     if not end:
-        console.print("[yellow]No upgrade summary found.[/]")
+        console.print("[yellow] No upgrade summary found.[/]")
         return None
 
     if end.group(1) == "0":
-        console.print("[bold green]All packages are up to date.[/]")
+        console.print("[bold green] All packages are up to date.[/]")
         return None
 
     if not start:
-        console.print("[yellow]No package list found.[/]")
+        console.print("[yellow] No package list found.[/]")
         return None
 
     if not size:
-        console.print("[yellow]Download size not found.[/]")
+        console.print("[yellow] Download size not found.[/]")
         return None
 
     if not disk_space:
-        console.print("[yellow]Disk Space required not found.[/]")
+        console.print("[yellow] Disk Space required not found.[/]")
         return None
 
     packages_section = output[start.end() : end.start()]

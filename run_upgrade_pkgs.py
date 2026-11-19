@@ -15,13 +15,10 @@ def execute_upgrade() -> str | None:
     proc = run_process(["apt", "full-upgrade", "-y"])
 
     if proc is None:
-        console.print("[red]Process execution failed.[/]")
-        return None
+        console.print("[red] Process execution failed.[/]")
+        return
     elif proc.returncode == 0:
         return proc.stdout
-    else:
-        console.print(f"[red]\nError: {proc.stderr}[/]")
-        return None
 
 
 def run() -> None:
@@ -57,5 +54,5 @@ if __name__ == "__main__":
     try:
         run()
     except (KeyboardInterrupt, EOFError):
-        console.print("[bold red]\nExit![/]")
+        console.print("[bold red]\n󰿅 Exit![/]")
         sys.exit(130)
