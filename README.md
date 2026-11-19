@@ -4,6 +4,9 @@ A small interactive package-upgrade assistant for **Termux**. It refreshes the p
 
 The tool is designed to let you review the proposed changes before committing to a full upgrade.
 
+![Screenshot from upgrade_pkgs](images/Screenshot1.jpg)
+---
+
 ## Features
 
 - Refreshes package metadata with `pkg update`.
