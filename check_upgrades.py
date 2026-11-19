@@ -1,9 +1,8 @@
 import re
 
-from rich.console import Console
-
 from display_data import display_panel, display_table
 from process import run_process
+from rich.console import Console
 
 console = Console()
 
@@ -28,7 +27,12 @@ def refresh_package_lists() -> str | None:
             console.print("[red] Upgrade process failed.[/]")
             return None
 
-        return proc_upgrade.stdout
+        proc_apt_list = run_process(["apt", "list", "--upgradable"])
+        if proc_apt_list is None:
+            console.print("[red] apt list Upgradable failed.[/]")
+            return None
+
+        return proc_upgrade.stdout + proc_apt_list.stdout
     else:
         console.print(
             "[red] The update process is incomplete (make sure you are connected to the network).[/]"
@@ -36,9 +40,7 @@ def refresh_package_lists() -> str | None:
         return None
 
 
-def parse_upgrade_output(
-    output: str | None,
-) -> tuple[list[str], str, str, str, str, str] | None:
+def parse_upgrade_output(output: str | None) -> tuple | None:
     if not output:
         return None
 
@@ -65,6 +67,11 @@ def parse_upgrade_output(
         output,
     )
 
+    versions = re.finditer(
+        r"\S+/(\S+)\s+(\S+)\s+(\S+)\s+\[upgradable from:\s+(\S+)\]",
+        output,
+    )
+
     if not end:
         console.print("[yellow] No upgrade summary found.[/]")
         return None
@@ -85,12 +92,22 @@ def parse_upgrade_output(
         console.print("[yellow] Disk Space required not found.[/]")
         return None
 
+    if not versions:
+        console.print("[yellow] Version not found.[/]")
+        return None
+
     packages_section = output[start.end() : end.start()]
 
     packages = packages_section.split()
 
+    version = []
+    for v in versions:
+        version.append((v.group(4), v.group(2)))
+
+    pkgs_data = list(zip(packages, version))
+
     return (
-        packages,
+        pkgs_data,
         size.group(1),
         size.group(2),
         disk_space.group(1),
@@ -114,7 +131,14 @@ def check_for_upgrades() -> bool | None:
     if result is None:
         return None
 
-    packages, size, size_capacity, disk, disk_capacity, disk_status = result
+    (
+        packages,
+        size,
+        size_capacity,
+        disk,
+        disk_capacity,
+        disk_status,
+    ) = result
 
     view_upgrade_data: str = f"""[#afffaf]󱧘 Packages:[/] [bold #00FF00]{len(packages)}[/]
 [#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]

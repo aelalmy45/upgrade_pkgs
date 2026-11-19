@@ -8,7 +8,7 @@ from rich.table import Table
 console = Console()
 
 
-def display_table(name_pkgs: list[str]) -> None:
+def display_table(name_pkgs: list) -> None:
 
     table = Table(
         title="[bold #909fff]󰚰 Updates Summary[/]",
@@ -18,13 +18,17 @@ def display_table(name_pkgs: list[str]) -> None:
         style="#909fff",
         header_style="bold",
     )
-    table.add_column("[bold #02ffaa][/]", max_width=-1, style="#02ffaa")
+    table.add_column("[bold #02ffaa][/]", style="#02ffaa")
     table.add_column(
         "[bold #02ffff] Packages[/]", justify="left", no_wrap=True, style="#ffaa0f"
     )
+    table.add_column("[bold #02ffff] Version Old[/]", justify="left", style="#ffaa0f")
+    table.add_column(
+        "[bold #02ffff] Version New[/]", justify="left", style="bold #00FF09"
+    )
 
-    for idx, pkg in enumerate(name_pkgs, 1):
-        table.add_row(str(idx), f" {pkg}")
+    for idx, (pkg, (v_old, v_new)) in enumerate(name_pkgs, 1):
+        table.add_row(str(idx), f" {pkg}", f"󰜮 {v_old}", f"󰜷 {v_new}")
 
     console.print(table)
 
