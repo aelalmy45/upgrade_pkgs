@@ -1,8 +1,6 @@
 import os
 import subprocess as sp
 
-# Force the C locale for package-manager commands so their output keeps the
-# English format the parser expects, regardless of the system language.
 C_LOCALE_ENV = {**os.environ, "LC_ALL": "C"}
 
 
