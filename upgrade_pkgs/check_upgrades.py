@@ -82,25 +82,25 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
 
     if not end:
         console.print(
-            "[yellow] No upgrade summary found "
+            "[yellow] No upgrade summary found "
             "(the package manager output may be empty or localized).[/]"
         )
         return None
 
     if end.group(1) == "0":
-        console.print("[bold green] All packages are up to date.[/]")
+        console.print("[bold green]  All packages are up to date.[/]")
         return None
 
     if not start:
-        console.print("[yellow] No package list found.[/]")
+        console.print("[yellow] No package list found.[/]")
         return None
 
     if not size:
-        console.print("[yellow] Download size not found.[/]")
+        console.print("[yellow] Download size not found.[/]")
         return None
 
     if not disk_space:
-        console.print("[yellow] Disk Space required not found.[/]")
+        console.print("[yellow] Disk Space required not found.[/]")
         return None
 
     packages_section = output[start.end() : end.start()]
@@ -113,7 +113,7 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
 
     if not packages or not version or len(packages) != len(version):
         console.print(
-            "[yellow] Could not match package names to their versions "
+            "[yellow] Could not match package names to their versions "
             "(the package manager output format may have changed).[/]"
         )
         return None
@@ -159,6 +159,6 @@ def check_for_upgrades() -> bool | None:
 [#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{disk} {disk_capacity.upper()} {disk_status}[/]"""
 
     display_table(packages)
-    display_panel("  Upgrade Overview", view_upgrade_data)
+    display_panel(" Upgrade Overview", view_upgrade_data)
 
     return True
