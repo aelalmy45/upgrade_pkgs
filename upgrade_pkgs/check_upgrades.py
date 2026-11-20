@@ -155,7 +155,7 @@ def check_for_upgrades() -> bool | None:
     ) = result
 
     view_upgrade_data: str = f"""[#afffaf]󱧘 Packages:[/] [bold #00FF00]{len(packages)}[/]
-[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
+[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
 [#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{disk} {disk_capacity.upper()} {disk_status}[/]"""
 
     display_table(packages)
