@@ -1,0 +1,2 @@
+[console_scripts]
+upgrade-pkgs = upgrade_pkgs.cli:main
