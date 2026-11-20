@@ -35,7 +35,7 @@ def run(assume_yes: bool = False) -> int:
     if not assume_yes:
         choice = user_select("\nProceed with package upgrades? [Yes/No]:")
         if choice != "Yes":
-            console.print("[bold red]\n Upgrade cancelled by user.[/]")
+            console.print("[bold red]\n󰜺 Upgrade cancelled by user.[/]")
             return 0
 
     with console.status(
@@ -49,7 +49,7 @@ def run(assume_yes: bool = False) -> int:
         return 1
 
     console.clear()
-    console.print("[bold green] Upgrade successful![/]")
+    console.print("[bold green]󰸞 Upgrade successful![/]")
     return 0
 
 
@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return run(assume_yes=args.yes)
     except (KeyboardInterrupt, EOFError):
-        console.print("[bold red]\n Exit![/]")
+        console.print("[bold red]\n󰿅 Exit![/]")
         return 130
 
 
