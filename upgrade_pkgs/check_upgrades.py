@@ -1,8 +1,9 @@
 import re
 
-from display_data import display_panel, display_table
-from process import run_process
 from rich.console import Console
+
+from .display_data import display_panel, display_table
+from .process import C_LOCALE_ENV, run_process
 
 console = Console()
 
@@ -11,10 +12,11 @@ def refresh_package_lists() -> str | None:
     proc_update = run_process(
         ["pkg", "update"],
         timeout=100,
+        env=C_LOCALE_ENV,
     )
 
     if proc_update is None:
-        console.print("[red] Update process failed.[/]")
+        console.print("[red] Update process failed.[/]")
         return None
 
     elif proc_update.returncode == 0:
@@ -22,26 +24,30 @@ def refresh_package_lists() -> str | None:
             ["pkg", "upgrade"],
             inp="n\n",
             timeout=100,
+            env=C_LOCALE_ENV,
         )
         if proc_upgrade is None:
-            console.print("[red] Upgrade process failed.[/]")
+            console.print("[red] Upgrade process failed.[/]")
             return None
 
-        proc_apt_list = run_process(["apt", "list", "--upgradable"])
+        proc_apt_list = run_process(
+            ["apt", "list", "--upgradable"],
+            env=C_LOCALE_ENV,
+        )
         if proc_apt_list is None:
-            console.print("[red] apt list Upgradable failed.[/]")
+            console.print("[red] apt list Upgradable failed.[/]")
             return None
 
         return proc_upgrade.stdout + proc_apt_list.stdout
     else:
         console.print(
-            "[red] The update process is incomplete (make sure you are connected to the network).[/]"
+            "[red] The update process is incomplete (make sure you are connected to the network).[/]"
         )
         return None
 
 
 def parse_upgrade_output(output: str | None) -> tuple | None:
-    if not output:
+    if not output or not output.strip():
         return None
 
     start = re.search(
@@ -62,38 +68,39 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
 
     disk_space = re.search(
         r"After this operation,\s*(\d+(?:\.\d+)?)\s*"
-        r"([A-Za-z]+)\s+(?:of additional )?"
+        r"([A-Za-z]+)\s+(?:of additional |of )?"
         r"disk space will be (freed|used)\.",
         output,
     )
 
-    versions = re.finditer(
-        r"\S+/(\S+)\s+(\S+)\s+(\S+)\s+\[upgradable from:\s+(\S+)\]",
-        output,
+    versions = list(
+        re.finditer(
+            r"\S+/(\S+)\s+(\S+)\s+(\S+)\s+\[upgradable from:\s+(\S+)\]",
+            output,
+        )
     )
 
     if not end:
-        console.print("[yellow] No upgrade summary found.[/]")
+        console.print(
+            "[yellow] No upgrade summary found "
+            "(the package manager output may be empty or localized).[/]"
+        )
         return None
 
     if end.group(1) == "0":
-        console.print("[bold green] All packages are up to date.[/]")
+        console.print("[bold green] All packages are up to date.[/]")
         return None
 
     if not start:
-        console.print("[yellow] No package list found.[/]")
+        console.print("[yellow] No package list found.[/]")
         return None
 
     if not size:
-        console.print("[yellow] Download size not found.[/]")
+        console.print("[yellow] Download size not found.[/]")
         return None
 
     if not disk_space:
-        console.print("[yellow] Disk Space required not found.[/]")
-        return None
-
-    if not versions:
-        console.print("[yellow] Version not found.[/]")
+        console.print("[yellow] Disk Space required not found.[/]")
         return None
 
     packages_section = output[start.end() : end.start()]
@@ -103,6 +110,13 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
     version = []
     for v in versions:
         version.append((v.group(4), v.group(2)))
+
+    if not packages or not version or len(packages) != len(version):
+        console.print(
+            "[yellow] Could not match package names to their versions "
+            "(the package manager output format may have changed).[/]"
+        )
+        return None
 
     pkgs_data = list(zip(packages, version))
 
@@ -141,10 +155,10 @@ def check_for_upgrades() -> bool | None:
     ) = result
 
     view_upgrade_data: str = f"""[#afffaf]󱧘 Packages:[/] [bold #00FF00]{len(packages)}[/]
-[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
+[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
 [#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{disk} {disk_capacity.upper()} {disk_status}[/]"""
 
     display_table(packages)
-    display_panel("  Upgrade Overview", view_upgrade_data)
+    display_panel("  Upgrade Overview", view_upgrade_data)
 
     return True

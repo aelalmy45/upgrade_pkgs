@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+tests/test_cli.py
+tests/test_parse.py
+tests/test_process.py
+upgrade_pkgs/__init__.py
+upgrade_pkgs/check_upgrades.py
+upgrade_pkgs/cli.py
+upgrade_pkgs/display_data.py
+upgrade_pkgs/process.py
+upgrade_pkgs.egg-info/PKG-INFO
+upgrade_pkgs.egg-info/SOURCES.txt
+upgrade_pkgs.egg-info/dependency_links.txt
+upgrade_pkgs.egg-info/entry_points.txt
+upgrade_pkgs.egg-info/requires.txt
+upgrade_pkgs.egg-info/top_level.txt
