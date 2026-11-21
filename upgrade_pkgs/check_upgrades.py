@@ -16,7 +16,7 @@ def refresh_package_lists() -> str | None:
     )
 
     if proc_update is None:
-        console.print("[red] Update process failed.[/]")
+        console.print("[red]󰛉 Update process failed.[/]")
         return None
 
     elif proc_update.returncode == 0:
@@ -27,7 +27,7 @@ def refresh_package_lists() -> str | None:
             env=C_LOCALE_ENV,
         )
         if proc_upgrade is None:
-            console.print("[red] Upgrade process failed.[/]")
+            console.print("[red]󰛉 Upgrade process failed.[/]")
             return None
 
         proc_apt_list = run_process(
@@ -35,13 +35,13 @@ def refresh_package_lists() -> str | None:
             env=C_LOCALE_ENV,
         )
         if proc_apt_list is None:
-            console.print("[red] apt list Upgradable failed.[/]")
+            console.print("[red]󰛉 apt list Upgradable failed.[/]")
             return None
 
         return proc_upgrade.stdout + proc_apt_list.stdout
     else:
         console.print(
-            "[red] The update process is incomplete (make sure you are connected to the network).[/]"
+            "[red]󰛉 The update process is incomplete (make sure you are connected to the network).[/]"
         )
         return None
 

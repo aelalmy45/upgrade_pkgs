@@ -15,12 +15,12 @@ def execute_upgrade() -> bool:
     proc = run_process(["apt", "full-upgrade", "-y"], env=C_LOCALE_ENV)
 
     if proc is None:
-        console.print("[red] Process execution failed.[/]")
+        console.print("[red]󰛉 Process execution failed.[/]")
         return False
 
     if proc.returncode != 0:
         console.print(
-            f"[red] The upgrade failed (apt exited with status {proc.returncode}).[/]"
+            f"[red]󰛉 The upgrade failed (apt exited with status {proc.returncode}).[/]"
         )
         return False
 
