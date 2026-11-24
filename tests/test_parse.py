@@ -1,6 +1,6 @@
 """Tests for parsing `pkg upgrade` + `apt list --upgradable` output."""
 
-from upgrade_pkgs.check_upgrades import parse_upgrade_output
+from upgrade_pkgs.parser import parse_upgrade_output
 
 APT_UPGRADE_SECTION = """Reading package lists... Done
 Building dependency tree... Done

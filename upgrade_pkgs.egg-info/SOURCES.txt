@@ -7,6 +7,8 @@ upgrade_pkgs/__init__.py
 upgrade_pkgs/check_upgrades.py
 upgrade_pkgs/cli.py
 upgrade_pkgs/display_data.py
+upgrade_pkgs/fetch.py
+upgrade_pkgs/parser.py
 upgrade_pkgs/process.py
 upgrade_pkgs.egg-info/PKG-INFO
 upgrade_pkgs.egg-info/SOURCES.txt
