@@ -6,7 +6,11 @@ A small interactive package-upgrade assistant for **Termux**. It refreshes the p
 
 The tool is designed to let you review the proposed changes before committing to a full upgrade.
 
-![Screenshot from upgrade_pkgs](images/Screenshot1.jpg)
+## Screenshots
+
+| Upgrade summary and overview | Interactive confirmation prompt |
+| :---: | :---: |
+| ![Updates summary, upgrade overview, and cancellation](images/Screenshot1.jpg) | ![Updates summary, upgrade overview, and the Yes/No selection prompt](images/Screenshot2.jpg) |
 
 ---
 
