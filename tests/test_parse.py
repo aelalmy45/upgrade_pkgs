@@ -27,18 +27,16 @@ def test_parse_typical_upgrade_output():
     result = parse_upgrade_output(FULL_OUTPUT)
 
     assert result is not None
-    packages, size, size_unit, disk, disk_unit, disk_status = result
-
-    assert packages == [
+    assert result.packages == [
         ("bash", ("5.2.12", "5.2.15")),
         ("coreutils", ("9.3", "9.4")),
         ("curl", ("8.4.0", "8.5.0")),
     ]
-    assert size == "12.3"
-    assert size_unit == "MB"
-    assert disk == "1024"
-    assert disk_unit == "kB"
-    assert disk_status == "used"
+    assert result.download_size == "12.3"
+    assert result.download_unit == "MB"
+    assert result.disk_size == "1024"
+    assert result.disk_unit == "kB"
+    assert result.disk_status == "used"
 
 
 def test_parse_disk_space_freed():
@@ -49,9 +47,9 @@ def test_parse_disk_space_freed():
     result = parse_upgrade_output(output)
 
     assert result is not None
-    assert result[3] == "50.0"
-    assert result[4] == "MB"
-    assert result[5] == "freed"
+    assert result.disk_size == "50.0"
+    assert result.disk_unit == "MB"
+    assert result.disk_status == "freed"
 
 
 def test_all_packages_up_to_date_returns_none(capsys):
@@ -104,3 +102,4 @@ def test_missing_version_lines_returns_none(capsys):
     # Upgrades exist but the `apt list --upgradable` section is missing.
     assert parse_upgrade_output(APT_UPGRADE_SECTION) is None
     assert "Could not match package names" in capsys.readouterr().out
+
