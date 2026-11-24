@@ -10,9 +10,13 @@ from .process import C_LOCALE_ENV, run_process
 
 console = Console()
 
+UPGRADE_TIMEOUT = 1800
+
 
 def execute_upgrade() -> bool:
-    proc = run_process(["apt", "full-upgrade", "-y"], env=C_LOCALE_ENV)
+    proc = run_process(
+        ["apt", "full-upgrade", "-y"], timeout=UPGRADE_TIMEOUT, env=C_LOCALE_ENV
+    )
 
     if proc is None:
         console.print("[red]󰛉 Process execution failed.[/]")
