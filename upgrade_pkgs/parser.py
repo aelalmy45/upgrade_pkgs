@@ -1,11 +1,22 @@
 import re
+from dataclasses import dataclass
 
 from rich.console import Console
 
 console = Console()
 
 
-def parse_upgrade_output(output: str | None) -> tuple | None:
+@dataclass
+class UpgradeSummary:
+    packages: list
+    download_size: str
+    download_unit: str
+    disk_size: str
+    disk_unit: str
+    disk_status: str
+
+
+def parse_upgrade_output(output: str | None) -> UpgradeSummary | None:
     if not output or not output.strip():
         return None
 
@@ -79,11 +90,11 @@ def parse_upgrade_output(output: str | None) -> tuple | None:
 
     pkgs_data = list(zip(packages, version))
 
-    return (
-        pkgs_data,
-        size.group(1),
-        size.group(2),
-        disk_space.group(1),
-        disk_space.group(2),
-        disk_space.group(3),
+    return UpgradeSummary(
+        packages=pkgs_data,
+        download_size=size.group(1),
+        download_unit=size.group(2),
+        disk_size=disk_space.group(1),
+        disk_unit=disk_space.group(2),
+        disk_status=disk_space.group(3),
     )

@@ -22,20 +22,11 @@ def check_for_upgrades() -> bool | None:
     if result is None:
         return None
 
-    (
-        packages,
-        size,
-        size_capacity,
-        disk,
-        disk_capacity,
-        disk_status,
-    ) = result
+    view_upgrade_data: str = f"""[#afffaf]󱧘 Packages:[/] [bold #00FF00]{len(result.packages)}[/]
+[#afffaf] Download Size:[/] [bold #00FF00]{result.download_size} {result.download_unit.upper()}[/]
+[#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{result.disk_size} {result.disk_unit.upper()} {result.disk_status}[/]"""
 
-    view_upgrade_data: str = f"""[#afffaf]󱧘 Packages:[/] [bold #00FF00]{len(packages)}[/]
-[#afffaf] Download Size:[/] [bold #00FF00]{size} {size_capacity.upper()}[/]
-[#afffaf]󱁌 Disk Space:[/] [bold #00FF00]{disk} {disk_capacity.upper()} {disk_status}[/]"""
-
-    display_table(packages)
+    display_table(result.packages)
     display_panel(" Upgrade Overview", view_upgrade_data)
 
     return True
