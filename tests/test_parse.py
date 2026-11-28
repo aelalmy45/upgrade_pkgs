@@ -102,4 +102,3 @@ def test_missing_version_lines_returns_none(capsys):
     # Upgrades exist but the `apt list --upgradable` section is missing.
     assert parse_upgrade_output(APT_UPGRADE_SECTION) is None
     assert "Could not match package names" in capsys.readouterr().out
-

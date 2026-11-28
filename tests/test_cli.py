@@ -1,6 +1,6 @@
 """Tests for the command-line workflow (package-manager calls are mocked)."""
 
-import upgrade_pkgs.cli as cli
+from upgrade_pkgs import cli
 
 
 def test_up_to_date_exits_zero(monkeypatch):
