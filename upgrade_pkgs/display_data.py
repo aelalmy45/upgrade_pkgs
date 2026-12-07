@@ -20,11 +20,14 @@ def display_table(name_pkgs: list) -> None:
     )
     table.add_column("[bold #02ffaa][/]", style="#02ffaa")
     table.add_column(
-        "[bold #02ffff] Packages[/]", justify="left", no_wrap=True, style="#ffaa0f"
+        "[bold #02ffff] Packages[/]",
+        justify="left",
+        no_wrap=True,
+        style="#aaaaa0 bold",
     )
-    table.add_column("[bold #02ffff] Version Old[/]", justify="left", style="#ffaa0f")
+    table.add_column("[bold #02ffff]󰜮 Version Old[/]", justify="left", style="#ffaa0f")
     table.add_column(
-        "[bold #02ffff] Version New[/]", justify="left", style="bold #00FF09"
+        "[bold #02ffff]󰜷 Version New[/]", justify="left", style="bold #00FF09"
     )
 
     for idx, (pkg, (v_old, v_new)) in enumerate(name_pkgs, 1):
