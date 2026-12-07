@@ -8,30 +8,29 @@ from rich.table import Table
 console = Console()
 
 
-def display_table(name_pkgs: list) -> None:
+def display_table(name_pkgs: list[tuple[str, tuple[str, str]]]) -> None:
 
     table = Table(
-        title="[bold #909fff]󰚰 Updates Summary[/]",
+        title="[bold #F2B45C]󰚰 Updates Summary[/]",
         box=box.ROUNDED,
         show_lines=True,
         expand=True,
-        style="#909fff",
+        style="#4A4A6A",
         header_style="bold",
     )
-    table.add_column("[bold #02ffaa][/]", style="#02ffaa")
     table.add_column(
-        "[bold #02ffff] Packages[/]",
+        "[bold #5FD7D7] Packages[/]",
         justify="left",
         no_wrap=True,
-        style="#aaaaa0 bold",
+        style="#E6E6E6 bold",
     )
-    table.add_column("[bold #02ffff]󰜮 Version Old[/]", justify="left", style="#ffaa0f")
+    table.add_column("[bold #5FD7D7]󰏔 Version Old[/]", justify="left", style="#9A9A9A")
     table.add_column(
-        "[bold #02ffff]󰜷 Version New[/]", justify="left", style="bold #00FF09"
+        "[bold #5FD7D7]󰏕 Version New[/]", justify="left", style="bold #5FD75F"
     )
 
-    for idx, (pkg, (v_old, v_new)) in enumerate(name_pkgs, 1):
-        table.add_row(str(idx), f" {pkg}", f"󰜮 {v_old}", f"󰜷 {v_new}")
+    for pkg, (v_old, v_new) in name_pkgs:
+        table.add_row(f" {pkg}", f"󰜮 {v_old}", f"󰜷 {v_new}")
 
     console.print(table)
 
@@ -40,8 +39,8 @@ def display_panel(title: str, text: str) -> None:
 
     panel = Panel(
         text,
-        title=title,
-        border_style="bold #02ffff",
+        title=f"[bold #F2B45C]{title}[/]",
+        border_style="#6A6A8A",
         expand=False,
         box=box.ROUNDED,
         padding=(0, 1),
