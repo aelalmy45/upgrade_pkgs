@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 from rich.console import Console
 
+from .errors import UpgradeCheckError
+
 console = Console()
 
 
@@ -18,7 +20,7 @@ class UpgradeSummary:
 
 def parse_upgrade_output(output: str | None) -> UpgradeSummary | None:
     if not output or not output.strip():
-        return None
+        raise UpgradeCheckError("Package manager returned no output.")
 
     start = re.search(
         r"The following packages will be upgraded:",
@@ -51,27 +53,23 @@ def parse_upgrade_output(output: str | None) -> UpgradeSummary | None:
     )
 
     if not end:
-        console.print(
-            "[yellow] No upgrade summary found "
-            "(the package manager output may be empty or localized).[/]"
+        raise UpgradeCheckError(
+            "No upgrade summary found "
+            "(the package manager output may be empty or localized)."
         )
-        return None
 
     if end.group(1) == "0":
         console.print("[bold green]  All packages are up to date.[/]")
         return None
 
     if not start:
-        console.print("[yellow] No package list found.[/]")
-        return None
+        raise UpgradeCheckError("No package list found.")
 
     if not size:
-        console.print("[yellow] Download size not found.[/]")
-        return None
+        raise UpgradeCheckError("Download size not found.")
 
     if not disk_space:
-        console.print("[yellow] Disk Space required not found.[/]")
-        return None
+        raise UpgradeCheckError("Disk Space required not found.")
 
     packages_section = output[start.end() : end.start()]
 
@@ -82,11 +80,10 @@ def parse_upgrade_output(output: str | None) -> UpgradeSummary | None:
         version.append((v.group(4), v.group(2)))
 
     if not packages or not version or len(packages) != len(version):
-        console.print(
-            "[yellow] Could not match package names to their versions "
-            "(the package manager output format may have changed).[/]"
+        raise UpgradeCheckError(
+            "Could not match package names to their versions "
+            "(the package manager output format may have changed)."
         )
-        return None
 
     pkgs_data = list(zip(packages, version))
 
