@@ -6,6 +6,7 @@ from rich.console import Console
 from . import __version__
 from .check_upgrades import check_for_upgrades
 from .display_data import user_select
+from .errors import UpgradeCheckError
 from .process import C_LOCALE_ENV, run_process
 
 console = Console()
@@ -32,7 +33,12 @@ def execute_upgrade() -> bool:
 
 
 def run(assume_yes: bool = False) -> int:
-    found_upgrades = check_for_upgrades()
+    try:
+        found_upgrades = check_for_upgrades()
+    except UpgradeCheckError as e:
+        console.print(f"[red]󰛉 {e}[/]")
+        return 1
+
     if not found_upgrades:
         return 0
 

@@ -1,11 +1,8 @@
 import time
 from pathlib import Path
 
-from rich.console import Console
-
+from .errors import UpgradeCheckError
 from .process import C_LOCALE_ENV, run_process
-
-console = Console()
 
 STAMP_FILE = Path.home() / ".cache" / "upgrade_pkgs" / "last_update"
 DEFAULT_MAX_AGE = 6 * 60 * 60
@@ -27,9 +24,9 @@ def needs_update() -> bool:
     return (time.time() - last_update_time()) > DEFAULT_MAX_AGE
 
 
-def update_package_lists() -> bool:
+def update_package_lists() -> None:
     if not needs_update():
-        return True
+        return
 
     proc_update = run_process(
         ["pkg", "update"],
@@ -38,19 +35,15 @@ def update_package_lists() -> bool:
     )
 
     if proc_update is None or proc_update.returncode != 0:
-        console.print(
-            "[red]󰛉 The update process is incomplete (make sure you are connected to the network).[/]"
+        raise UpgradeCheckError(
+            "The update process is incomplete (make sure you are connected to the network)."
         )
-        return False
 
     mark_updated()
-    return True
 
 
-def refresh_package_lists() -> str | None:
-
-    if not update_package_lists():
-        return None
+def refresh_package_lists() -> str:
+    update_package_lists()
 
     proc_upgrade = run_process(
         ["apt", "full-upgrade"],
@@ -59,15 +52,13 @@ def refresh_package_lists() -> str | None:
         env=C_LOCALE_ENV,
     )
     if proc_upgrade is None:
-        console.print("[red]󰛉 Upgrade process failed.[/]")
-        return None
+        raise UpgradeCheckError("Upgrade process failed.")
 
     proc_apt_list = run_process(
         ["apt", "list", "--upgradable"],
         env=C_LOCALE_ENV,
     )
     if proc_apt_list is None:
-        console.print("[red]󰛉 apt list Upgradable failed.[/]")
-        return None
+        raise UpgradeCheckError("apt list Upgradable failed.")
 
     return proc_upgrade.stdout + proc_apt_list.stdout
