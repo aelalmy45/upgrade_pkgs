@@ -53,7 +53,7 @@ def refresh_package_lists() -> str | None:
         return None
 
     proc_upgrade = run_process(
-        ["apt", "upgrade"],
+        ["apt", "full-upgrade"],
         inp="n\n",
         timeout=100,
         env=C_LOCALE_ENV,
